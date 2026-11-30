@@ -9,12 +9,12 @@
 
 ## Why Vanilla GAN Fails (The JSD Problem)
 
-When the real distribution ($\mathbb{P}_r$) and generated distribution ($\mathbb{P}_g$) do not overlap - which happens constantly early in training - the Jensen–Shannon Divergence (JSD) saturates at a constant value ($\ln 2$). Because the derivative of a constant is zero, the gradient vanishes and the Generator stops learning. See [[Vanilla GAN#Three major training pathologies of a vanilla GAN]]
+When the real distribution ($\mathbb{P}_r$) and generated distribution ($\mathbb{P}_g$) do not overlap - which happens constantly early in training - the Jensen–Shannon Divergence (JSD) saturates at a constant value ($\ln 2$). Because the derivative of a constant is zero, the gradient vanishes and the Generator stops learning. See [[Vanilla GAN#Three major training pathologies of a vanilla GAN|Three major training pathologies of a vanilla GAN]]
 
 
 ## Wasserstein Distance and the Critic
 
-WGAN replaces JSD with the **Wasserstein-1 distance** (*Earth Mover's Distance*), which intuitively measures the minimum "work" required to transform $\mathbb{P}_g$ into $\mathbb{P}_r$.
+WGAN replaces JSD with the **Wasserstein distance** (*Earth Mover's Distance*), which intuitively measures the minimum "work" required to transform $\mathbb{P}_g$ into $\mathbb{P}_r$.
 - **Smooth gradients everywhere:** Even when $\mathbb{P}_r$ and $\mathbb{P}_g$ have zero overlap, Wasserstein distance provides a smooth, non-zero gradient that guides the Generator in the right direction.
 - **Critic instead of Discriminator:** The final sigmoid activation is removed. Rather than outputting a probability in $(0, 1)$, the **Critic ($C$)** outputs an unbounded real-valued score measuring how "real" a sample looks.
 - **Meaningful loss curve:** Unlike Vanilla GAN, the WGAN Critic loss correlates directly with generated sample quality, providing a reliable stopping criterion.
