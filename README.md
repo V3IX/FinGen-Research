@@ -15,7 +15,7 @@ Synthetic data is the other option: generate many plausible histories (GARCH, re
 
 ## Research question
 
-Compared with building strategies on history alone (plain history, CPCV, bootstrap), **under which conditions** does building them on real history plus generated data (augmentation) give strategies that perform better on held-out real data — and under which does it do worse?
+Compared with building strategies on history alone (plain history, CPCV, bootstrap), **under which conditions** does building them on real history plus generated data (augmentation) give strategies that perform better on real test data — and under which does it do worse?
 
 Candidate conditions (hypotheses, to be tested):
 

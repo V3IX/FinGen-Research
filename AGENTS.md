@@ -23,7 +23,7 @@ $$score_k = \sum_m w_m R(\hat{\theta}_k; path_m)$$
 | `Paths/Generated/` | $path_m$ | generators (parametric, deep generative models) |
 | `attachements/` | — | images embedded in notes |
 
-Planned, not created yet: `Weights/` ($w_m$), `Fitting/` ($\hat\theta_k$), `Performance measure/` ($R$), `Selection rule/` (rule), `Evaluation/` (quality on held-out data). New notes go into the folder of the formula part they explain.
+Planned, not created yet: `Weights/` ($w_m$), `Fitting/` ($\hat\theta_k$), `Performance measure/` ($R$), `Selection rule/` (rule), `Evaluation/` (quality on test data). New notes go into the folder of the formula part they explain.
 
 Out of scope for this paper (do not expand): scenario weighting, replacement (generated data only), the "smart" controllable generator.
 
@@ -50,17 +50,18 @@ Do not commit or push unless the user asks.
 
 - **Language:** English.
 - **Links:** Obsidian wikilinks `[[Note name]]`; Obsidian resolves them by note name, so keep note names unique. Rename or move notes inside Obsidian, not by hand, so links update.
-- **Math:** LaTeX (`$...$`, `$$...$$`), written with the LaTeX Suite plugin.
+- **Math:** LaTeX (`$...$`, `$$...$$`).
 - **Comments:** blocks like `<!--c:id-->...<!--/c:id-->` and `<!--co:id ... -->` come from the Document Comments plugin. Never delete, move or reformat them, and never change the text between `<!--c:id-->` and `<!--/c:id-->` without the user's approval.
 - **Notation:** every symbol has one meaning across all notes. $k$ = strategy index, $K$ = number of strategies, $m$ = path index, $M$ = number of paths. Check existing notes before introducing a letter.
 - **Terms** (use only in these meanings):
 
 | Term | Meaning |
 |---|---|
-| training data | real history all methods may use |
-| held-out data | real history no method may use; only for the final check |
+| train | real data strategies are fitted on; generators are fitted on it too; with augmentation, plus generated train series |
+| validation | real data used to choose between strategy types ($\hat k$); the same for every data method |
+| test | real data no method may use; only for the final check (quality) |
 | data method | a way of producing paths: plain history, CPCV, bootstrap, GARCH, GAN, … |
-| path | one return series produced by a data method; has a fit part and a score part |
+| path | one return series produced by a data method, used as train data |
 | strategy type | rules without numbers, e.g. momentum |
 | parameters ($\theta$) | the numbers a strategy type needs, e.g. lookback = 60 |
 | strategy | a strategy type with parameters filled in |
