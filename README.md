@@ -1,6 +1,6 @@
 # FinGen — Research
 
-Research repository for a paper asking: **in which situations does choosing trading strategies on synthetic market data beat choosing them on historical data alone?** The paper is the entry point for FinGen, a synthetic market data product.
+Research repository for a paper asking: **does building trading strategies on real history plus generated market data give better results on real, unseen data than building them on history alone — and in which situations?** The paper is the entry point for FinGen, a synthetic market data product.
 
 ## Why this paper
 
@@ -11,11 +11,11 @@ Most trading today is done by automated strategies chosen on historical data. Th
 
 Strategies chosen on it tend to be overfitted: their backtested performance overstates what they do on unseen data. Existing answers stay inside the one history — careful splitting (hold-out, walk-forward, CPCV), resampling (bootstrap), and multiple-testing corrections (Deflated Sharpe Ratio).
 
-Synthetic data is the other option: generate many plausible histories (GARCH, regime switching, jump diffusion, deep generative models, agent-based models) and choose strategies on those. Whether this actually leads to better strategies — and when — has not been settled. A generator fitted to one history cannot contain more information than that history, so any gain has to come from the structure the generator adds. That makes the answer conditional, not yes/no.
+Synthetic data is the other option: generate many plausible histories (GARCH, regime switching, jump diffusion, deep generative models, agent-based models) and build strategies on real history plus those. Whether this actually leads to better strategies — and when — has not been settled. A generator fitted to one history cannot contain more information than that history, so any gain has to come from the structure the generator adds. That makes the answer conditional, not yes/no.
 
 ## Research question
 
-Compared with selection on historical data (plain history, CPCV, bootstrap), **under which conditions** does selection on synthetic data (and synthetic data creation methods) choose strategies that perform better on held-out real data — and under which does it do worse?
+Compared with building strategies on history alone (plain history, CPCV, bootstrap), **under which conditions** does building them on real history plus generated data (augmentation) give strategies that perform better on held-out real data — and under which does it do worse?
 
 Candidate conditions (hypotheses, to be tested):
 
@@ -23,13 +23,22 @@ Candidate conditions (hypotheses, to be tested):
 - whether a regime change happens between selection and use;
 - how much the strategies depend on rare events (tails, crashes);
 - how many strategies are compared, and how flexible they are;
-- which generator is used, and how scenarios are weighted.
+- which generator is used.
+
+## Hypothesis
+
+- A generator is fitted on market data, so it cannot add information that is not in that data. Any gain has to come from the structure the generator adds (regimes, jumps, volatility clustering).
+- Generated data makes strategies more robust across regimes. A robust strategy that survives every scenario earns less than a strategy fitted to the current regime (US leads, AI bubble, etc.) while that regime lasts. So generated data should help when the market changes, and cost performance when it doesn't.
+
+## Out of scope
+
+- **Weighting** generated scenarios (how much each path counts) — next paper; here all paths count equally.
+- **Replacement** — building strategies on generated data only, without real history.
+- **The "smart" generator** (controllable scenarios) — only worth building if this paper's answer is yes.
 
 ## Main limitation
 
 A generator only adds what its assumptions add. Where those assumptions are wrong, synthetic data can make selection worse, not better — which is why a large part of these notes is about the generators themselves. 
-Generator is based on market data - so its output wont produce anything new - TO CHECK
-Strategies may be overfit to current regime, but this might be intended. If we would be able to train robust strategy, that would survive every market scenario, its return would be lower than strategy that is overfit to current (USA leads, AI bubble ect) regime - TO CHECK
 
 ## Notes
 
