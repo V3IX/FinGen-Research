@@ -1,4 +1,4 @@
-Most trading today is done by automated strategies chosen on historical data. That data is:
+reMost trading today is done by automated strategies chosen on historical data. That data is:
 
 - **limited** — a few decades, with only a handful of crashes and regime changes;
 - **biased** — one realised path, dominated by a single market environment (e.g. the US over the last 50 years).
